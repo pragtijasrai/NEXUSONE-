@@ -33,8 +33,6 @@ const LostFound        = lazy(() => import('../pages/student/LostFound.jsx'));
 const Announcements    = lazy(() => import('../pages/student/Announcements.jsx'));
 const Notifications    = lazy(() => import('../pages/student/Notifications.jsx'));
 const Profile          = lazy(() => import('../pages/student/Profile.jsx'));
-
-/* ── Faculty portal — lazy chunk ── */
 const FacultyDashboard      = lazy(() => import('../pages/faculty/FacultyDashboard.jsx'));
 const FacultyClasses        = lazy(() => import('../pages/faculty/FacultyClasses.jsx'));
 const FacultyTimetable      = lazy(() => import('../pages/faculty/FacultyTimetable.jsx'));
@@ -46,6 +44,9 @@ const FacultyNotifications  = lazy(() => import('../pages/faculty/FacultyNotific
 const FacultyEvents         = lazy(() => import('../pages/faculty/FacultyEvents.jsx'));
 const FacultyRoomBooking    = lazy(() => import('../pages/faculty/FacultyRoomBooking.jsx'));
 const FacultyProfile        = lazy(() => import('../pages/faculty/FacultyProfile.jsx'));
+
+/* ── Shared AI Assistant (reused across all roles) ── */
+const AIAssistantShared = lazy(() => import('../pages/student/AIAssistant.jsx'));
 
 /* ── Admin portal — lazy chunk ── */
 const AdminDashboard     = lazy(() => import('../pages/admin/AdminDashboard.jsx'));
@@ -132,6 +133,7 @@ export default function AppRoutes() {
             <Route path="events"        element={<FacultyEvents />} />
             <Route path="rooms"         element={<FacultyRoomBooking />} />
             <Route path="room-booking"  element={<FacultyRoomBooking />} />
+            <Route path="assistant"     element={<AIAssistantShared />} />
             <Route path="profile"       element={<FacultyProfile />} />
           </Route>
         </Route>
@@ -150,6 +152,7 @@ export default function AppRoutes() {
             <Route path="events"        element={<CampusEvents />} />
             <Route path="announcements" element={<AdminAnnouncements />} />
             <Route path="maintenance"   element={<AdminMaintenance />} />
+            <Route path="assistant"     element={<AIAssistantShared />} />
             <Route path="reports"       element={<AdminReports />} />
             <Route path="settings"      element={<AdminSettings />} />
           </Route>
@@ -162,6 +165,7 @@ export default function AppRoutes() {
             <Route path="dashboard" element={<MaintenanceDashboard />} />
             <Route path="tickets"   element={<MaintenanceTickets />} />
             <Route path="schedule"  element={<MaintenanceSchedule />} />
+            <Route path="assistant" element={<AIAssistantShared />} />
             <Route path="reports"   element={<MaintenanceReports />} />
             <Route path="settings"  element={<MaintenanceSettings />} />
           </Route>

@@ -446,7 +446,14 @@ test('SEC-RESET-02: forgot-password always returns success (anti-enumeration)', 
 
 test('SEC-GIT-01: .env file is in .gitignore', () => {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const gitignore = fs.readFileSync(path.join(__dirname, '../../.gitignore'), 'utf8');
+  // Search up from tests/ → backend/ → repo root
+  const candidates = [
+    path.join(__dirname, '../../.gitignore'),  // repo root (monorepo layout)
+    path.join(__dirname, '../.gitignore'),      // backend root
+  ];
+  const gitignorePath = candidates.find(p => fs.existsSync(p));
+  assert.ok(gitignorePath, '.gitignore must exist in the repo root or backend directory');
+  const gitignore = fs.readFileSync(gitignorePath, 'utf8');
   assert.ok(gitignore.includes('.env'), '.env must be listed in .gitignore');
 });
 

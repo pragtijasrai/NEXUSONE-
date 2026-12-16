@@ -9,11 +9,11 @@ import { api } from '../../services/apiClient.js';
 
 const SUGGESTIONS = [
   'How do I book a study room?',
-  'Show me my attendance summary',
+  'Explain how JavaScript promises work',
   'What events are happening this week?',
   'How do I report a maintenance issue?',
-  'What time does the library close?',
-  'Where is the CS lab?',
+  'What is the difference between RAM and ROM?',
+  'How do I improve my attendance?',
 ];
 
 function formatMsg(text) {
@@ -27,7 +27,7 @@ function formatMsg(text) {
 
 const INIT_MSG = {
   id: 0, from: 'bot',
-  text: "Hey there! I'm **Nexus AI**, your smart campus assistant. 👋\n\nI can help you find rooms, check schedules, answer questions about services, and more. What would you like to know today?",
+  text: "Hey there! I'm **Nexus AI**, your intelligent assistant. 👋\n\nI can answer **any question** — campus services, academics, general knowledge, coding, science, math, and more. What would you like to know?",
 };
 
 export default function AIAssistant() {
@@ -89,11 +89,13 @@ export default function AIAssistant() {
           <div>
             <h1 style={{ margin: 0, fontSize: '1.2rem' }}>Nexus AI Assistant</h1>
             <p className="muted small" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 5 }}>
-              {powered === 'gemini'
-                ? <><Zap size={12} color="var(--ok)" /> Powered by Gemini · Always available</>
-                : powered === 'canned'
-                  ? <><Sparkles size={12} /> Campus Intelligence · Always available</>
-                  : 'Campus Intelligence · Always available'
+              {powered === 'groq'
+                ? <><Zap size={12} color="var(--ok)" /> Powered by Groq AI · Always available</>
+                : powered === 'gemini'
+                  ? <><Zap size={12} color="var(--ok)" /> Powered by Gemini · Always available</>
+                  : powered === 'canned'
+                    ? <><Sparkles size={12} /> Campus Intelligence · Always available</>
+                    : 'Campus Intelligence · Always available'
               }
             </p>
           </div>

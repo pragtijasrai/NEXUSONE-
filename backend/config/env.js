@@ -35,8 +35,11 @@ export const env = {
   smtpPass: process.env.SMTP_PASS || '',
   smtpFrom: process.env.SMTP_FROM || 'NexusOne <no-reply@nexusone.edu>',
 
-  /* AI (optional — falls back to canned responses when blank) */
+  /* AI — Gemini (optional) */
   geminiApiKey: process.env.GEMINI_API_KEY || '',
+
+  /* AI — Groq (optional, preferred if set) */
+  groqApiKey: process.env.GROQ_API_KEY || '',
 
   /* Frontend URL for password reset links */
   frontendUrl:  process.env.FRONTEND_URL || 'http://localhost:5173',
