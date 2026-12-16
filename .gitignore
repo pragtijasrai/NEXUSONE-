@@ -11,9 +11,8 @@ node_modules/
 **/.env
 
 # ── Build outputs ──
-dist/
 build/
-frontend/dist/
+# dist/ and frontend/dist/ are intentionally tracked for deployment
 
 # ── Logs ──
 *.log
